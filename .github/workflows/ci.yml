@@ -40,4 +40,6 @@ jobs:
       - run: bun run --if-present typecheck
       - run: bun run --if-present lint
       - run: bun run --if-present build
+      # Fails when the committed plugin bundle is not a fresh build. Runs on both OSes; the PR run proves equal bytes on Ubuntu.
+      - run: bun run --if-present check:bundle-content
       - run: bun run --if-present test

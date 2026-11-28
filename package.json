@@ -21,7 +21,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
-    "bundle": "bun scripts/bundle.mjs"
+    "bundle": "bun scripts/bundle.mjs",
+    "check:bundle-content": "bun scripts/check-bundle-content.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.0.0",

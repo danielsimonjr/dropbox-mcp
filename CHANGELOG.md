@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **CI now fails when the committed plugin bundle is not a fresh build.** New
+  `bun run check:bundle-content` (`scripts/check-bundle-content.mjs`) runs the documented
+  `scripts/bundle.mjs` into a temporary file and compares bytes with `plugin/bundle/index.mjs`,
+  then prints the first differing byte. `scripts/bundle.mjs` takes its output from `BUNDLE_OUT`
+  and pins `absWorkingDir`; the output path lives in `scripts/bundle-config.mjs`. `.gitattributes`
+  sets `plugin/bundle/** -text` so Windows checkouts keep LF bytes. The CI build job runs the
+  check on ubuntu and windows, on pull_request and push.
+
 ## 2026-10-01
 
 - **Removed the dead root `bun` Dependabot entry.** No dependency-update ecosystem works on a
