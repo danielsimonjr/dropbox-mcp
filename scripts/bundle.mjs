@@ -20,8 +20,12 @@ import { build } from "esbuild";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { BUNDLE_RELATIVE_PATH } from "./bundle-config.mjs";
 
+// BUNDLE_OUT overrides the output file. scripts/check-bundle-content.mjs sets it to a
+// temporary file, so the check builds the same way as the documented command.
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const outfile = process.env.BUNDLE_OUT || join(root, BUNDLE_RELATIVE_PATH);
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 
 const banner =
@@ -37,7 +41,9 @@ await build({
   // The plugin installs `plugin/` ALONE (git-subdir), so the artifact is built there.
   // The repo root keeps package.json and bun.lock for development; the installed dir must
   // carry neither, or Claude Code runs a dependency install into the plugin cache.
-  outfile: join(root, "plugin", "bundle", "index.mjs"),
+  outfile,
+  // Pin the working directory: esbuild writes source paths into comments relative to it.
+  absWorkingDir: root,
   bundle: true,
   platform: "node",
   format: "esm",
@@ -55,4 +61,4 @@ await build({
   define: { __PKG_VERSION__: JSON.stringify(pkg.version) },
 });
 
-console.log(`bundled ${pkg.name} ${pkg.version} -> plugin/bundle/index.mjs`);
+console.log(`bundled ${pkg.name} ${pkg.version} -> ${outfile}`);
