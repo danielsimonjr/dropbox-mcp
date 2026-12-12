@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Security
+
+- Lockfile refresh clears the high and critical advisories reported by `bun audit` (cross-spawn, source-map-js, vite 8.1.3, zod, vitest 4.1.10 to 4.1.11 and others (7 packages)). No dependency range and no source file changed; the committed plugin bundle is rebuilt from the updated lockfile.
+
 - **CI now fails when the committed plugin bundle is not a fresh build.** New
   `bun run check:bundle-content` (`scripts/check-bundle-content.mjs`) runs the documented
   `scripts/bundle.mjs` into a temporary file and compares bytes with `plugin/bundle/index.mjs`,
