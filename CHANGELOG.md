@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- **`renovate.json`: self-hosted Renovate config for dev dependencies only.** Renovate opens dependency-update pull requests for the bun-managed root, which Dependabot cannot update. This repository commits a build bundle that Renovate cannot rebuild, so runtime, optional and peer dependencies, the `overrides` and `resolutions` pins, and the lock file stay with a human: those dependency types are disabled and lock file maintenance is off. The bundler and the dev dependencies that the source imports (`esbuild`) are also left to a human. A security alert on a runtime dependency opens no pull request. The config sets no day or hour limit: the start time of the Renovate run is the only schedule. At most one pull request is open, and at most one new pull request opens per hour. Non-major `devDependencies` updates form one group. The `github-actions` manager is off (Dependabot owns it), and `engines` and `packageManager` are never bumped.
+
 ### Security
 
 - Lockfile refresh clears the high and critical advisories reported by `bun audit` (cross-spawn, source-map-js, vite 8.1.3, zod, vitest 4.1.10 to 4.1.11 and others (7 packages)). No dependency range and no source file changed; the committed plugin bundle is rebuilt from the updated lockfile.
