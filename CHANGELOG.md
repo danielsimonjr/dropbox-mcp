@@ -18,6 +18,14 @@
   sets `plugin/bundle/** -text` so Windows checkouts keep LF bytes. The CI build job runs the
   check on ubuntu and windows, on pull_request and push.
 
+### Fixed
+
+- **`bun.lock`: empty integrity hashes filled.** 40 of 164 registry entries had an empty
+  integrity field, so a frozen install could not check those packages. Each empty field now holds
+  `dist.integrity` from the npm registry for the locked `name@version`. No version was re-resolved.
+  New `bun run check:lockfile` (`scripts/check-lockfile-integrity.mjs`) fails on any registry entry
+  without a hash, and the CI build job runs it after the frozen install.
+
 ## 2026-10-01
 
 - **Removed the dead root `bun` Dependabot entry.** No dependency-update ecosystem works on a
