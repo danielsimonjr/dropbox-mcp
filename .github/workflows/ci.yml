@@ -36,6 +36,8 @@ jobs:
         with:
           bun-version: '1.4.2'
       - run: bun install --frozen-lockfile
+      # Fails when a registry entry of bun.lock has an empty integrity hash.
+      - run: bun run --if-present check:lockfile
       # --if-present must precede the script name (bun passes a trailing flag through).
       - run: bun run --if-present typecheck
       - run: bun run --if-present lint
