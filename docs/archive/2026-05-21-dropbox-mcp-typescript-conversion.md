@@ -1,3 +1,5 @@
+> Archived 2026-12-28: completed (evidence: 17292dc "chore: complete TypeScript conversion; retire Python server", CHANGELOG [0.2.0]).
+
 # dropbox-mcp TypeScript Conversion — Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: this plan is executed under the
@@ -18,7 +20,7 @@ timeout that intermittently blocks the server from connecting in Claude Code.
 10.34.0 (official JS SDK; bundles `node-fetch` — no `fetch` injection needed),
 `zod` 4 (handler-side arg validation), `vitest` 4. Node ≥18.
 
-**Design doc:** `docs/superpowers/specs/2026-05-21-dropbox-mcp-typescript-conversion-design.md`
+**Design doc:** `docs/archive/2026-05-21-dropbox-mcp-typescript-conversion-design.md`
 
 ---
 

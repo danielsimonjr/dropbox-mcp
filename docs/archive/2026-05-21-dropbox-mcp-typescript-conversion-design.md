@@ -1,3 +1,5 @@
+> Archived 2026-12-28: completed (evidence: 17292dc "chore: complete TypeScript conversion; retire Python server", CHANGELOG [0.2.0]).
+
 # dropbox-mcp → TypeScript SDK Conversion — Design
 
 **Date:** 2026-05-21
